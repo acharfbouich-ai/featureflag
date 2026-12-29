@@ -47,12 +47,15 @@ public class ProjectService {
         return toProjectResponse(project);
     }
 
+  // Reine Lese-Transaktion: schneller (kein Dirty-Checking) und hält die Session offen
     @Transactional(readOnly = true)
-    public  List<ProjectResponse> listProjects() {
+    public List<ProjectResponse> listProjects() {
+        // Alle Project-Entities aus der PostgreSQL-Datenbank laden
         List<Project> projects = projectRepository.findAll();
-        return projects.stream()
-                .map(this::toProjectResponse)
-                .toList();
+
+        return projects.stream()              // 1. Elemente einzeln aufs „Fließband“ legen
+                .map(this::toProjectResponse) // 2. Jedes Project in ein ProjectResponse-DTO umwandeln (Kurzform für: p -> toProjectResponse(p))
+                .toList();                    // 3. Alle fertigen DTOs in eine neue, unveränderliche Liste einsammeln
     }
 
     @Transactional

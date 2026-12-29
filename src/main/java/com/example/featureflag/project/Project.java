@@ -30,7 +30,7 @@ public class Project {
     public Project(String projectKey, String name, Instant createdAt) {
         this.projectKey = projectKey;
         this.name = name;
-        this.createdAt = Instant.now();
+        this.createdAt = createdAt;
     }
 
     public Long getId() {
