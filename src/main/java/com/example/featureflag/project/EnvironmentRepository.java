@@ -13,7 +13,7 @@ public interface EnvironmentRepository extends JpaRepository<Environment, Long> 
     Optional<Environment> findByProjectIdAndEnvKey(Long projectId, String envKey);
 
 
-
+    Optional<Environment> findByIdAndProjectId(Long id, Long projectId);
 
 
 }
