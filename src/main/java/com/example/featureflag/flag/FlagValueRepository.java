@@ -12,4 +12,7 @@ public interface FlagValueRepository extends JpaRepository<FlagValue, Long> {
 
 
        boolean existsByFeatureFlagIdAndEnvironmentId(Long featureFlagId, Long environmentId);
+
+       List<FlagValue> findAllByEnvironmentId(Long environmentId);
+
 }
