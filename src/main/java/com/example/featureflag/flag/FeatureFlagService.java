@@ -61,7 +61,7 @@ private FlagResponse toFlagResponse(FeatureFlag featureFlag) {
         }
 
         // Create and save the new feature flag
-        FeatureFlag featureFlag = new FeatureFlag(request.flagKey(), request.description(), project, Instant.now());
+        FeatureFlag featureFlag = new FeatureFlag(request.flagKey(), request.name(), request.description(), project, Instant.now());
        
          featureFlag = featureFlagRepository.save(featureFlag);
 

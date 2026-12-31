@@ -1,0 +1,2 @@
+ALTER TABLE feature_flags
+    ADD COLUMN name VARCHAR(150) NOT NULL;

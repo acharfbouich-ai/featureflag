@@ -41,8 +41,9 @@ public class FeatureFlag {
     protected FeatureFlag() {
     }
 
-    public FeatureFlag(String flagKey, String description, Project project , Instant createdAt) {
+    public FeatureFlag(String flagKey,String name, String description, Project project , Instant createdAt) {
         this.flagKey = flagKey;
+        this.name = name;
         this.description = description;
         this.project = project;
         this.createdAt = createdAt;

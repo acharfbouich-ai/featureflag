@@ -23,7 +23,7 @@ public class FlagValue {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name= "flag_id", nullable=false)
+    @JoinColumn(name= "feature_flag_id", nullable=false)
     private FeatureFlag featureFlag;
 
     @ManyToOne(fetch = FetchType.LAZY)
