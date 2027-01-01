@@ -83,7 +83,7 @@ private FlagResponse toFlagResponse(FeatureFlag featureFlag) {
                 .orElseThrow(() -> new ResourceNotFoundException("Project not found"));
 
         // Retrieve all feature flags for the project
-        List<FeatureFlag> featureFlags = featureFlagRepository.findAllByProjectId(projectId);
+        List<FeatureFlag> featureFlags = featureFlagRepository.findAllByProjectId(project.getId());
 
         // Convert to FlagResponse DTOs
         return featureFlags.stream()
